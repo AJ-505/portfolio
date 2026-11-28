@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { portfolioData } from "@/data/portfolio";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 import {
@@ -46,13 +47,13 @@ export function Contact() {
         </p>
 
         <div className="flex flex-wrap gap-3">
-          <a
-            href="/blog"
+          <Link
+            to="/blog"
             className="flex items-center gap-2 px-5 py-3 rounded-xl bg-[var(--color-bg-primary)] border border-[var(--color-border)] hover:border-[var(--color-accent)] hover:bg-[var(--color-bg-secondary)] transition-all duration-200 group"
           >
             <PenIcon className="w-5 h-5 text-[var(--color-text-secondary)] group-hover:text-[var(--color-accent)] transition-colors" />
             <span className="font-medium">Writing</span>
-          </a>
+          </Link>
           {socials.map(({ platform, url, icon }) => {
             const Icon = iconMap[icon];
             return (

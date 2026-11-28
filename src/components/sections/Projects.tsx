@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { getRouteApi, useHydrated } from "@tanstack/react-router";
 import { portfolioData } from "@/data/portfolio";
 import type { ProjectCategoryId, ProjectGroup } from "@/types";
 import { Card } from "@/components/ui/Card";
@@ -7,26 +7,19 @@ import { SectionTitle } from "@/components/ui/SectionTitle";
 import { Tabs } from "@/components/ui/Tabs";
 import { Tag } from "@/components/ui/Tag";
 
-const TAB_PARAM = "tab";
 const DEFAULT_CATEGORY: ProjectCategoryId = "work";
+const homeRoute = getRouteApi("/");
 
-function isCategoryId(value: string | null): value is ProjectCategoryId {
+function isCategoryId(value: unknown): value is ProjectCategoryId {
   return value === "work" || value === "personal" || value === "school";
 }
 
-function readCategory(): ProjectCategoryId {
-  const value = new URLSearchParams(window.location.search).get(TAB_PARAM);
-  return isCategoryId(value) ? value : DEFAULT_CATEGORY;
-}
-
-function writeCategory(id: ProjectCategoryId) {
-  const url = new URL(window.location.href);
-  if (id === DEFAULT_CATEGORY) {
-    url.searchParams.delete(TAB_PARAM);
-  } else {
-    url.searchParams.set(TAB_PARAM, id);
-  }
-  window.history.replaceState(window.history.state, "", url);
+export function parseProjectsSearch(search: Record<string, unknown>): {
+  tab?: ProjectCategoryId;
+} {
+  return isCategoryId(search.tab) && search.tab !== DEFAULT_CATEGORY
+    ? { tab: search.tab }
+    : {};
 }
 
 function groupCount(groups: ProjectGroup[]) {
@@ -99,22 +92,20 @@ function ProjectGroupBlock({ group }: { group: ProjectGroup }) {
 
 export function Projects() {
   const { projectCategories } = portfolioData;
-  const [active, setActive] = useState<ProjectCategoryId>(readCategory);
-
-  useEffect(() => {
-    const syncFromUrl = () => setActive(readCategory());
-    window.addEventListener("popstate", syncFromUrl);
-    return () => window.removeEventListener("popstate", syncFromUrl);
-  }, []);
+  const { tab } = homeRoute.useSearch();
+  const navigate = homeRoute.useNavigate();
+  const active = (useHydrated() && tab) || DEFAULT_CATEGORY;
 
   const activeCategory =
     projectCategories.find((category) => category.id === active) ??
     projectCategories[0];
 
   const selectCategory = (id: string) => {
-    const next = isCategoryId(id) ? id : DEFAULT_CATEGORY;
-    setActive(next);
-    writeCategory(next);
+    navigate({
+      search: parseProjectsSearch({ tab: id }),
+      replace: true,
+      resetScroll: false,
+    });
   };
 
   return (

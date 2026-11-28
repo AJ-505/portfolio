@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
+import { getRouteApi, useHydrated } from "@tanstack/react-router";
 import { cn } from "@/utils/cn";
 import { EYMark } from "./EYMark";
 import { SLIDES } from "./slides";
@@ -9,6 +10,14 @@ const NOISE =
   encodeURIComponent(
     `<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>`,
   );
+
+const pitchRoute = getRouteApi("/pitch");
+
+export function parsePitchSearch(search: Record<string, unknown>): {
+  export?: true;
+} {
+  return "export" in search ? { export: true } : {};
+}
 
 export function Pitch() {
   const [index, setIndex] = useState(0);
@@ -92,10 +101,8 @@ export function Pitch() {
 
   const current = SLIDES[index];
   const progress = ((index + 1) / total) * 100;
-  // Clean export mode (?export) — hides deck chrome for PowerPoint capture
-  const clean =
-    typeof window !== "undefined" &&
-    new URLSearchParams(window.location.search).has("export");
+  const search = pitchRoute.useSearch();
+  const clean = useHydrated() && search.export === true;
 
   return (
     <div

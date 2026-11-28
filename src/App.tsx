@@ -4,12 +4,8 @@ import { Technologies } from "@/components/sections/Technologies";
 import { Certifications } from "@/components/sections/Certifications";
 import { Contact } from "@/components/sections/Contact";
 import { Footer } from "@/components/sections/Footer";
-import { useDocumentMeta } from "@/utils/useDocumentMeta";
-import { HOME_META } from "@/blog/seo.mjs";
 
 export function App() {
-  useDocumentMeta(HOME_META);
-
   return (
     <div className="min-h-screen bg-[var(--color-bg-primary)]">
       {/* Subtle grid pattern overlay */}
