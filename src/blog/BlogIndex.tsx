@@ -1,12 +1,9 @@
+import { Link } from "@tanstack/react-router";
 import { posts, formatDate } from "./posts";
 import { Tag } from "@/components/ui/Tag";
 import { ArrowUpRightIcon } from "@/components/icons/SocialIcons";
-import { useDocumentMeta } from "@/utils/useDocumentMeta";
-import { BLOG_INDEX_META } from "./seo.mjs";
 
 export function BlogIndex() {
-  useDocumentMeta(BLOG_INDEX_META);
-
   return (
     <div className="min-h-screen bg-[var(--color-bg-primary)]">
       <div
@@ -22,12 +19,12 @@ export function BlogIndex() {
 
       <main className="relative max-w-3xl mx-auto px-6 py-16 sm:py-24">
         <div className="opacity-0 animate-fade-in">
-          <a
-            href="/"
+          <Link
+            to="/"
             className="text-sm text-[var(--color-text-tertiary)] hover:text-[var(--color-accent)] transition-colors"
           >
             &larr; Back to portfolio
-          </a>
+          </Link>
 
           <header className="mt-8 pb-10 border-b border-[var(--color-border-subtle)]">
             <div className="absolute -top-20 -left-20 w-72 h-72 bg-[var(--color-accent)] opacity-[0.03] rounded-full blur-3xl pointer-events-none" />
@@ -46,12 +43,13 @@ export function BlogIndex() {
               key={post.slug}
               className={`opacity-0 animate-fade-in animate-delay-${Math.min(i + 2, 6)}`}
             >
-              <a
-                href={`/blog/${post.slug}`}
+              <Link
+                to="/blog/$slug"
+                params={{ slug: post.slug }}
                 className="block group p-6 rounded-xl bg-[var(--color-bg-card)] border border-[var(--color-border-subtle)] hover:border-[var(--color-accent)] hover:bg-[var(--color-bg-card-hover)] transition-all duration-200"
               >
                 <div className="flex items-center gap-3 text-sm text-[var(--color-text-tertiary)] mb-2">
-                  <time>{formatDate(post.date)}</time>
+                  <time dateTime={post.date}>{formatDate(post.date)}</time>
                   <span className="text-[var(--color-border)]">|</span>
                   <span>{post.readingMinutes > 0 ? `${post.readingMinutes} min read` : "coming soon"}</span>
                 </div>
@@ -74,7 +72,7 @@ export function BlogIndex() {
                   </div>
                   <ArrowUpRightIcon className="w-4 h-4 text-[var(--color-text-tertiary)] group-hover:text-[var(--color-accent)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0" />
                 </div>
-              </a>
+              </Link>
             </article>
           ))}
         </div>

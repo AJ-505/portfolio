@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { portfolioData } from "@/data/portfolio";
 import {
   GithubIcon,
@@ -101,13 +102,13 @@ export function Hero() {
               </a>
             );
           })}
-          <a
-            href="/blog"
+          <Link
+            to="/blog"
             className="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[var(--color-bg-card)] border border-[var(--color-border-subtle)] hover:border-[var(--color-accent)] hover:bg-[var(--color-bg-card-hover)] transition-all duration-200 group"
           >
             <PenIcon className="w-5 h-5 text-[var(--color-text-secondary)] group-hover:text-[var(--color-accent)] transition-colors" />
             <span className="text-sm font-medium">Writing</span>
-          </a>
+          </Link>
           <a
             href="/abasiono-mbat-cv.pdf"
             target="_blank"
