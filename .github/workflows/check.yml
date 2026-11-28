@@ -25,3 +25,5 @@ jobs:
         run: git diff --exit-code src/routeTree.gen.ts
       - run: pnpm typecheck
       - run: pnpm verify:build
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm verify:browser

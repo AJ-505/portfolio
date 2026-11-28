@@ -42,12 +42,10 @@ export function designPage(name: string): Page {
   };
 }
 
-export function notFoundPage(pathname: string): Page {
-  return {
-    title: "Not found | Abasiono Mbat",
-    description: `Nothing lives at ${pathname}.`,
-  };
-}
+export const NOT_FOUND_PAGE: Page = {
+  title: "Not found | Abasiono Mbat",
+  description: "This page does not exist.",
+};
 
 export const SHARE_IMAGE = { width: 1200, height: 630 } as const;
 

@@ -123,6 +123,7 @@ async function verifyPage({ route, file }) {
   }
   check(`${route}: og:url`, tags["og:url"]?.[0] === url, tags["og:url"]?.[0]);
   check(`${route}: og:title matches title`, tags["og:title"]?.[0] === titles[0]);
+  check(`${route}: indexable`, tags.robots === undefined, "a not-found page was prerendered, so a link is broken");
   check(`${route}: page body rendered`, bodyText(html).length > 20, "body is empty");
 
   const image = tags["og:image"]?.[0] ?? "";
@@ -162,6 +163,7 @@ for (const route of [...REQUIRED_ROUTES, ...posts]) {
 const notFoundHtml = await readFile(path.join(OUT_DIR, "404.html"), "utf8").catch(() => "");
 check("404.html exists", notFoundHtml.length > 0);
 check("404.html is noindex", parseHead(notFoundHtml).tags.robots?.[0] === "noindex");
+check("404.html body rendered", bodyText(notFoundHtml).includes("Page not found"), "body is empty");
 for (const file of await readdir(PUBLIC_DIR, { recursive: true })) {
   const source = path.join(PUBLIC_DIR, file);
   if (!(await stat(source)).isFile()) continue;

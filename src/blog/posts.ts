@@ -34,8 +34,16 @@ export const posts: Post[] = Object.entries(modules)
   })
   .sort(byNewest);
 
-export function getPost(slug: string): Post | undefined {
-  return posts.find((p) => p.slug === slug);
+const postsBySlug = new Map(posts.map((post) => [post.slug, post]));
+
+export function hasPost(slug: string): boolean {
+  return postsBySlug.has(slug);
+}
+
+export function requirePost(slug: string): Post {
+  const post = postsBySlug.get(slug);
+  if (!post) throw new Error(`No post has the slug "${slug}"`);
+  return post;
 }
 
 export function renderMarkdown(body: string): string {

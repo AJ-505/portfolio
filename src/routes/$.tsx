@@ -1,12 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { NotFound } from "@/components/NotFound";
 import { pageHead } from "@/seo";
-import { notFoundPage } from "@/site";
+import { NOT_FOUND_PAGE } from "@/site";
 
-export const Route = createFileRoute("/404")({
+export const Route = createFileRoute("/$")({
   head: ({ match }) =>
     pageHead({
-      page: notFoundPage(match.pathname),
+      page: NOT_FOUND_PAGE,
       pathname: match.pathname,
       noindex: true,
     }),
