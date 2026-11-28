@@ -38,17 +38,13 @@ export default defineConfig(async () => {
           { path: "/" },
           { path: "/blog" },
           ...posts.map((post) => ({ path: `/blog/${post.slug}` })),
+          { path: "/404", prerender: { outputPath: "/404.html", crawlLinks: false } },
         ],
         prerender: {
           enabled: true,
           crawlLinks: true,
           failOnError: true,
           filter: ({ path }) => isPagePath(path),
-        },
-        spa: {
-          enabled: true,
-          maskPath: "/404",
-          prerender: { outputPath: "/404", crawlLinks: false },
         },
       }),
       viteReact(),

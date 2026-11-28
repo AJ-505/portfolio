@@ -6,25 +6,6 @@ import { Tag } from "@/components/ui/Tag";
 const backLinkClass =
   "text-sm text-[var(--color-accent)] hover:text-[var(--color-accent-hover)] transition-colors";
 
-export function PostNotFound({ slug }: { slug: string }) {
-  return (
-    <div className="min-h-screen bg-[var(--color-bg-primary)] flex items-center justify-center px-6">
-      <div className="text-center">
-        <h1 className="text-4xl font-bold mb-3">Post not found</h1>
-        <p className="text-[var(--color-text-secondary)] mb-6">
-          Nothing lives at <code className="font-mono">/blog/{slug}</code>.
-        </p>
-        <Link
-          to="/blog"
-          className="inline-block px-5 py-2.5 rounded-lg bg-[var(--color-accent)] text-white font-medium text-sm hover:bg-[var(--color-accent-hover)] transition-colors"
-        >
-          All posts
-        </Link>
-      </div>
-    </div>
-  );
-}
-
 export function PostPage({ post }: { post: Post }) {
   const html = useMemo(() => renderMarkdown(post.body), [post.body]);
   const isEmpty = post.body.length === 0;

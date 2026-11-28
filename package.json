@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "verify:build": "node scripts/verify-build.mjs",
-    "check": "pnpm typecheck && pnpm build && pnpm verify:build"
+    "verify:browser": "node scripts/verify-browser.mjs",
+    "check": "pnpm typecheck && pnpm build && pnpm verify:build && pnpm verify:browser"
   },
   "dependencies": {
     "@tailwindcss/typography": "0.5.20",
@@ -25,18 +26,17 @@
   "devDependencies": {
     "@fontsource/jetbrains-mono": "5.3.0",
     "@fontsource/outfit": "5.3.0",
-    "@playwright/test": "^1.59.1",
     "@resvg/resvg-js": "2.6.2",
     "@tailwindcss/vite": "4.3.5",
     "@tanstack/devtools-vite": "0.8.7",
     "@tanstack/react-devtools": "0.10.15",
     "@tanstack/react-router-devtools": "1.167.4",
-    "@types/node": "^22.0.0",
+    "@types/node": "22.20.5",
     "@types/react": "19.2.7",
     "@types/react-dom": "19.2.3",
     "@vitejs/plugin-react": "6.3.0",
-    "playwright": "^1.59.1",
-    "portless": "^0.15.6",
+    "playwright": "1.65.1",
+    "portless": "0.15.13",
     "satori": "0.63.2",
     "tailwindcss": "4.3.5",
     "typescript": "5.9.3",
