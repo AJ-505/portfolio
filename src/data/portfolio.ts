@@ -44,6 +44,20 @@ export const portfolioData: PortfolioData = {
             },
           ],
         },
+        {
+          label: "Cancynic Charity Foundation",
+          url: "https://cancynic.vercel.app",
+          role: "Client build",
+          projects: [
+            {
+              title: "Charity Website and Pledge Wall",
+              description:
+                "Website for a youth-led Abuja charity: cancer awareness outreach for women and primary school sponsorship for six children. Visitors can pledge to give, volunteer or learn the early signs of breast and ovarian cancer, and every pledge appears live on the wall.",
+              url: "https://cancynic.vercel.app",
+              tech: ["TanStack Start", "React", "Convex"],
+            },
+          ],
+        },
       ],
     },
     {
